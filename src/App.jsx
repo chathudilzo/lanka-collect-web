@@ -1,20 +1,61 @@
 import { useState } from "react";
+import { loginAdmin } from "./services/api";
+import {
+  Navigate,
+  BrowserRouter,
+  Routes,
+  Route,
+  useNavigate,
+} from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
+import { useMutation } from "@tanstack/react-query";
+import useAuthStore from "./store/authStore";
+import Layout from "./Components/Layout";
+import HandoverTab from "./pages/Handover";
 
-function App() {
+function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = (e) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const navigate = useNavigate();
+  const login = useAuthStore((state) => state.login);
+
+  const loginMutation = useMutation({
+    mutationFn: () => loginAdmin(email, password),
+    onSuccess: (data) => {
+      login(data.user, data.token);
+      navigate("/dashboard");
+    },
+  });
+
+  const handleLogin = async (e) => {
     e.preventDefault();
-    console.log("Logging in with:", email, password);
-    // We will connect this to your Node.js API next!
+    // setIsLoading(true);
+    // setError("");
+
+    // try {
+    //   const data = await loginAdmin(email, password);
+    //   console.log("login Success", data);
+
+    //   localStorage.setItem("token", data.token);
+
+    //   alert("Welcome to lanka collect pro");
+    // } catch (error) {
+    //   console.log(error);
+    //   setError(error.response?.data?.message || "Failed to connect to server");
+    // } finally {
+    //   setIsLoading(false);
+    // }
+    loginMutation.mutate();
   };
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center">
-          {/* A simple placeholder logo using Tailwind shapes */}
           <div className="w-16 h-16 bg-indigo-600 rounded-2xl shadow-lg flex items-center justify-center">
             <span className="text-white text-2xl font-bold">LC</span>
           </div>
@@ -29,6 +70,13 @@ function App() {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10 border border-slate-100">
+          {loginMutation.isError && (
+            <div className="mb-4 bg-red-50 border-l-4 border-red-500 p-4">
+              <p className="text-sm text-red-700">
+                {loginMutation.error.response?.data?.message || "Login failed."}
+              </p>
+            </div>
+          )}
           <form className="space-y-6" onSubmit={handleLogin}>
             <div>
               <label className="block text-sm font-medium text-slate-700">
@@ -91,15 +139,33 @@ function App() {
             <div>
               <button
                 type="submit"
+                disabled={loginMutation.isPending}
                 className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors"
               >
-                Sign in
+                {loginMutation.isPending ? "Signing in..." : "Sign in"}
               </button>
             </div>
           </form>
         </div>
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LoginScreen />} />
+
+        <Route element={<Layout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/handovers" element={<HandoverTab />} />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

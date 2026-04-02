@@ -1,0 +1,97 @@
+Gemini said
+
+This is the perfect time to pivot to the Web Admin Portal. You have built a powerful engine (Node.js) and the field tools (Flutter). Now, we need to build the "Command Center" where the office staff actually manages the business.
+
+This React application will be the crown jewel of your portfolio because it demonstrates Role-Based Access Control (RBAC), complex data visualization, and business operations workflows.
+
+Here is the master plan for the Lanka Collect Pro - Admin Portal, incorporating your requirements, our past chats (like the OTP handover system), and some industry-standard microfinance features.
+1. Recommended Tech Stack
+
+Since you want this to look professional and perform fast, here is the modern React stack I highly recommend:
+
+    Framework: React with Vite (Much faster than Create React App).
+
+    Styling: Tailwind CSS (Rapid UI development).
+
+    UI Components: shadcn/ui or Material UI (MUI). (I recommend shadcn/ui because it looks incredibly modern and clean).
+
+    Data Fetching: React Query (or just standard Axios, but React Query is great for CVs).
+
+    Routing: React Router v6.
+
+2. UI Layout & Architecture
+
+We will use a classic Sidebar + Topbar layout.
+
+    Topbar:
+
+        Global Branch Selector: A dropdown (e.g., "Ratnapura Main", "Balangoda Branch"). Changing this triggers a global state update, refreshing all data on the screen for that specific branch.
+
+        User Profile: Shows "Ratnapura Admin" and a Logout button.
+
+    Sidebar Navigation:
+
+        📊 Dashboard
+
+        💰 Cash Handovers (Action Required!)
+
+        📝 Loan Applications
+
+        👥 Customers & Loans
+
+        🛵 Collector Management
+
+        ⚙️ Settings
+
+3. Feature Breakdown & Roadmap
+Phase 1: Authentication & The Global Dashboard
+
+    Login Screen: Email/Password checking against your JWT auth system. Routes user based on role (admin vs accountant).
+
+    The KPI Dashboard: Based on the selected branch, we display 4 main cards:
+
+        Active Customers: Total count.
+
+        Portfolio Outstanding: Total principal currently given out.
+
+        Total Collected (All Time): Total from valid receipts.
+
+        Today's Expected vs. Actual: e.g., "Expected: 150k | Collected: 40k".
+
+Phase 2: Closing the Loop (Cash Handovers)
+
+This is the most critical screen to build first, as it connects directly to what we just finished in Flutter.
+
+    Pending Handovers List: Shows when a collector clicks "Submit" in the field.
+
+    The Verification Workflow: Manager clicks on a pending handover (e.g., Collector 1 - LKR 40,000). The screen reveals the 6-digit OTP. The manager counts the physical cash, reads the OTP to the collector, and once the collector enters it on their phone, the UI automatically updates to Verified ✅.
+
+    ⭐ My Idea (The Bank Deposit): Once the office has 5 verified handovers (e.g., 200k in the safe), the Accountant needs a button to log "Deposited to Bank" so the physical safe balance goes back to zero.
+
+Phase 3: The Underwriting Desk (Loan Applications)
+
+    Review Queue: A Kanban-style board or list of pending applications sent by the Flutter app.
+
+    Application Detail View: Shows the Customer Details, requested amount, and most importantly, displays the NIC Front/Back and Customer Photos taken by the collector.
+
+    Decision Buttons:
+
+        Approve: Triggers the backend logic to create the actual Loan, generate the schedule, and link it to the customer.
+
+        Reject: Requires a text reason (e.g., "Blurry NIC photo") so the collector knows why.
+
+    Manual Override: A "Create Direct Loan" button for walk-in customers, bypassing the mobile app.
+
+Phase 4: Directory & Search (Customers & Loans)
+
+    Global Search Bar: Type a NIC, phone number, or name to instantly pull up a profile.
+
+    Customer 360 View: Clicking a customer shows their active loan, payment history (receipts), and past rejected applications.
+
+    ⭐ My Idea (Arrears/Defaulters List): A dedicated tab showing customers who missed their payments this week. This is the #1 screen branch managers look at every morning in real life.
+
+Phase 5: Collector Management
+
+    Collector Profiles: See their assigned centers and routes.
+
+    Performance View: A table showing how many receipts they generated today and their total cash handled.
