@@ -12,6 +12,9 @@ import { useMutation } from "@tanstack/react-query";
 import useAuthStore from "./store/authStore";
 import Layout from "./Components/Layout";
 import HandoverTab from "./pages/Handover";
+import ApplicationsTab from "./pages/Aoolications";
+import CustomersTab from "./pages/CustomersTab";
+import CentersTab from "./pages/Centers";
 
 function LoginScreen() {
   const [email, setEmail] = useState("");
@@ -161,6 +164,9 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/handovers" element={<HandoverTab />} />
+          <Route path="/applications" element={<ApplicationsTab />} />
+          <Route path="/centers" element={<CentersTab />} />
+          <Route path="/customers" element={<CustomersTab />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

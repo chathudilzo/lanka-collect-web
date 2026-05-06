@@ -43,5 +43,54 @@ export const verifyHandover = async (handoverId, code) => {
   const response = await api.post("/collection/handovers/branch/verify");
   return response.data;
 };
-//
+
+export const getBranchApplications = async (status) => {
+  const url = status
+    ? `/application/branch?status=${status}`
+    : `/application/branch`;
+  const response = await api.get(url);
+  return response.data;
+};
+export const reviewApplication = async (applicationId, status, reviewNote) => {
+  const response = await api.patch(`/application/${applicationId}/review`, {
+    status,
+    reviewNote,
+  });
+  return response.data;
+};
+
+export const getCenters = async (branchId) => {
+  const response = await api.get(`/org/centers/${branchId}`);
+  return response.data;
+};
+export const submitWalkInApplication = async (formData) => {
+  const response = await api.post("/application/walk-in", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return response.data;
+};
+export const getBranchCustomers = async (tab, search, centerId) => {
+  const params = new URLSearchParams();
+  if (tab) params.append("tab", tab);
+  if (search) params.append("search", search);
+  if (centerId) params.append("centerId", centerId); // <-- Add this
+
+  const response = await api.get(`/customers/branch?${params.toString()}`);
+  return response.data;
+};
+
+export const getCustomer360 = async (customerId) => {
+  const response = await api.get(`/customers/360/${customerId}`);
+  return response.data;
+};
+export const getLoanDetails = async (loanDbId) => {
+  const response = await api.get(`/collection/loan/${loanDbId}`);
+  return response.data;
+};
+
+export const createCenter = async (centerData) => {
+  const response = await api.post("/org/centers", centerData);
+  return response.data;
+};
+
 export default api;

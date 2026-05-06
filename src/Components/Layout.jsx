@@ -38,6 +38,7 @@ const Layout = () => {
     { name: "Handovers", path: "/handovers", icon: Wallet },
     { name: "Applications", path: "/applications", icon: FileText },
     { name: "Customers", path: "/customers", icon: Users },
+    { name: "Centers", path: "/centers", icon: Users },
     { name: "Collectors", path: "/collectors", icon: UserCog },
     { name: "Settings", path: "/settings", icon: Settings },
   ];
@@ -92,7 +93,7 @@ const Layout = () => {
               <select
                 value={activeBranch || ""}
                 onChange={(e) => setActiveBranch(e.target.value)}
-                disabled={user?.role !== "admin"} // ONLY Admins can change this!
+                disabled={user?.role !== "admin"}
                 className="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2 disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"
               >
                 {branchData?.data?.map((branch) => (

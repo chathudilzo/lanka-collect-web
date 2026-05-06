@@ -7,7 +7,6 @@ const HandoverTab = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // State for handling the OTP input per row
   const [otpInputs, setOtpInputs] = useState({});
   const [processingId, setProcessingId] = useState(null);
 
@@ -40,11 +39,9 @@ const HandoverTab = () => {
       setProcessingId(handoverId);
       await verifyHandover({ handoverId, code });
 
-      // Refresh the list to show it as verified
       alert("Successfully verified cash handover!");
       fetchHandovers();
 
-      // Clear the input
       setOtpInputs((prev) => ({ ...prev, [handoverId]: "" }));
     } catch (err) {
       alert(
