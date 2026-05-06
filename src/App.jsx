@@ -15,6 +15,7 @@ import HandoverTab from "./pages/Handover";
 import ApplicationsTab from "./pages/Aoolications";
 import CustomersTab from "./pages/CustomersTab";
 import CentersTab from "./pages/Centers";
+import CollectorsTab from "./pages/CollectorsTab";
 
 function LoginScreen() {
   const [email, setEmail] = useState("");
@@ -167,6 +168,7 @@ function App() {
           <Route path="/applications" element={<ApplicationsTab />} />
           <Route path="/centers" element={<CentersTab />} />
           <Route path="/customers" element={<CustomersTab />} />
+          <Route path="/collectors" element={<CollectorsTab />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

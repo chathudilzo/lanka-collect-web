@@ -92,5 +92,20 @@ export const createCenter = async (centerData) => {
   const response = await api.post("/org/centers", centerData);
   return response.data;
 };
+export const getBranchCollectors = async () => {
+  const response = await api.get("/team/collectors");
+  return response.data;
+};
 
+export const createCollector = async (data) => {
+  const response = await api.post("/team/collectors", data);
+  return response.data;
+};
+
+export const getCollectorPerformance = async (collectorId, month, year) => {
+  const response = await api.get(
+    `/team/collectors/${collectorId}/performance?month=${month}&year=${year}`,
+  );
+  return response.data;
+};
 export default api;
